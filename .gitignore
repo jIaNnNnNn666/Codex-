@@ -4,6 +4,7 @@ dist/
 *.log
 generated-contact-sheet.jpg
 src/assets/**/*.png
+src/assets/**/*.webp
 .DS_Store
 Thumbs.db
 .env

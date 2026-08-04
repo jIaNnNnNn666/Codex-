@@ -1,62 +1,62 @@
-import { StrictMode, useLayoutEffect, useRef, useState } from 'react'
+import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import voxelDesignerCyberpunk from './assets/voxel-designer-cyberpunk.webp'
-import heroCyberpunk from './assets/hero-cyberpunk.webp'
-import joyRobot from './assets/joy-robot.webp'
-import joyRobotCyberpunk from './assets/joy-robot-cyberpunk.webp'
-import greenSmileRobot from './assets/green-smile-robot.webp'
-import ecommerceHoodieCover from './assets/project-ecommerce-hoodie.webp'
-import brandEyewearCover from './assets/project-brand-eyewear.webp'
-import campaignFashionCover from './assets/project-campaign-fashion.webp'
-import photographyStreetCover from './assets/project-photography-street.webp'
-import photoStreetFashion from './assets/photography/street-fashion-hd.webp'
-import photoCrosswalkLight from './assets/photography/crosswalk-light.webp'
-import photoCrosswalkCrowd from './assets/photography/crosswalk-crowd.webp'
-import photoSkateMinimal from './assets/photography/skate-minimal.webp'
-import photoSkateColor from './assets/photography/skate-color.webp'
-import photoSkateMotionBw from './assets/photography/skate-motion-bw.webp'
-import photoSkateFisheye from './assets/photography/skate-fisheye.webp'
-import photoProductLamer from './assets/photography/product-lamer.webp'
-import photoProductCream from './assets/photography/product-cream.webp'
-import photoProductStairs from './assets/photography/product-stairs.webp'
-import photoProductSpeaker from './assets/photography/product-speaker.webp'
-import photoSkateFisheyeDetail from './assets/photography/skate-fisheye-detail.webp'
-import photoProductBlue from './assets/photography/product-blue.webp'
-import photoProductChromeHand from './assets/photography/product-chrome-hand.webp'
-import ecommerceGreenTea from './assets/ecommerce-details/green-tea-skincare.webp'
-import ecommerceBcaa from './assets/ecommerce-details/bcaa-listing.webp'
-import ecommerceAlphaGpc from './assets/ecommerce-details/alpha-gpc-listing.webp'
-import ecommerceOrangeBeauty from './assets/ecommerce-details/amazon-orange-beauty.webp'
-import ecommerceBlueHydration from './assets/ecommerce-details/blue-hydration.webp'
-import ecommercePurpleHaircare from './assets/ecommerce-details/purple-haircare.webp'
-import ecommerceMistyWipes from './assets/ecommerce-details/misty-wipes.webp'
-import ecommercePowerBank from './assets/ecommerce-details/power-bank.webp'
-import ecommerceAvocadoSerum from './assets/ecommerce-details/avocado-serum.webp'
-import ecommerceSportsShirt from './assets/ecommerce-details/sports-shirt.webp'
-import ecommercePremiumSkincare from './assets/ecommerce-details/premium-skincare.webp'
-import ecommerceOppoWatch from './assets/ecommerce-details/oppo-watch.webp'
-import brandChaseaSystem from './assets/brand-details/chasea-brand-system.webp'
-import brandBleuIdentity from './assets/brand-details/bleu-cafe-identity.webp'
-import brandBirdyMascot from './assets/brand-details/birdy-coffee-mascot.webp'
-import brandMidoriMatcha from './assets/brand-details/midori-matcha-identity.webp'
-import brandExperimentalMarks from './assets/brand-details/experimental-logo-collection.webp'
-import brandColorMarks from './assets/brand-details/color-logo-collection.webp'
-import campaignTokyo from './assets/campaign-details/tokyo-collage.webp'
-import campaignDjEvent from './assets/campaign-details/dj-event-poster.webp'
-import campaignImBack from './assets/campaign-details/im-back-poster.webp'
-import campaignCarrot from './assets/campaign-details/carrot-organic-poster.webp'
-import campaignLettuce from './assets/campaign-details/lettuce-organic-poster.webp'
-import campaignGreenProduce from './assets/campaign-details/green-produce-poster.webp'
-import campaignHoldVision from './assets/campaign-details/hold-vision-editorial.webp'
-import campaignFocus from './assets/campaign-details/focus-editorial.webp'
-import campaignBlur from './assets/campaign-details/blur-campaign.webp'
-import campaignMonday from './assets/campaign-details/monday-poster.webp'
-import campaignGrowBrand from './assets/campaign-details/grow-brand-poster.webp'
-import campaignMarch from './assets/campaign-details/march-social-campaign.webp'
-import campaignCreateInspire from './assets/campaign-details/create-inspire-poster.webp'
-import campaignSocialPro from './assets/campaign-details/socialpro-poster.webp'
+import voxelDesignerCyberpunk from './assets/voxel-designer-cyberpunk.avif'
+import heroCyberpunk from './assets/hero-cyberpunk.avif'
+import joyRobot from './assets/joy-robot.avif'
+import joyRobotCyberpunk from './assets/joy-robot-cyberpunk.avif'
+import greenSmileRobot from './assets/green-smile-robot.avif'
+import ecommerceHoodieCover from './assets/project-ecommerce-hoodie.avif'
+import brandEyewearCover from './assets/project-brand-eyewear.avif'
+import campaignFashionCover from './assets/project-campaign-fashion.avif'
+import photographyStreetCover from './assets/project-photography-street.avif'
+import photoStreetFashion from './assets/photography/street-fashion-hd.avif'
+import photoCrosswalkLight from './assets/photography/crosswalk-light.avif'
+import photoCrosswalkCrowd from './assets/photography/crosswalk-crowd.avif'
+import photoSkateMinimal from './assets/photography/skate-minimal.avif'
+import photoSkateColor from './assets/photography/skate-color.avif'
+import photoSkateMotionBw from './assets/photography/skate-motion-bw.avif'
+import photoSkateFisheye from './assets/photography/skate-fisheye.avif'
+import photoProductLamer from './assets/photography/product-lamer.avif'
+import photoProductCream from './assets/photography/product-cream.avif'
+import photoProductStairs from './assets/photography/product-stairs.avif'
+import photoProductSpeaker from './assets/photography/product-speaker.avif'
+import photoSkateFisheyeDetail from './assets/photography/skate-fisheye-detail.avif'
+import photoProductBlue from './assets/photography/product-blue.avif'
+import photoProductChromeHand from './assets/photography/product-chrome-hand.avif'
+import ecommerceGreenTea from './assets/ecommerce-details/green-tea-skincare.avif'
+import ecommerceBcaa from './assets/ecommerce-details/bcaa-listing.avif'
+import ecommerceAlphaGpc from './assets/ecommerce-details/alpha-gpc-listing.avif'
+import ecommerceOrangeBeauty from './assets/ecommerce-details/amazon-orange-beauty.avif'
+import ecommerceBlueHydration from './assets/ecommerce-details/blue-hydration.avif'
+import ecommercePurpleHaircare from './assets/ecommerce-details/purple-haircare.avif'
+import ecommerceMistyWipes from './assets/ecommerce-details/misty-wipes.avif'
+import ecommercePowerBank from './assets/ecommerce-details/power-bank.avif'
+import ecommerceAvocadoSerum from './assets/ecommerce-details/avocado-serum.avif'
+import ecommerceSportsShirt from './assets/ecommerce-details/sports-shirt.avif'
+import ecommercePremiumSkincare from './assets/ecommerce-details/premium-skincare.avif'
+import ecommerceOppoWatch from './assets/ecommerce-details/oppo-watch.avif'
+import brandChaseaSystem from './assets/brand-details/chasea-brand-system.avif'
+import brandBleuIdentity from './assets/brand-details/bleu-cafe-identity.avif'
+import brandBirdyMascot from './assets/brand-details/birdy-coffee-mascot.avif'
+import brandMidoriMatcha from './assets/brand-details/midori-matcha-identity.avif'
+import brandExperimentalMarks from './assets/brand-details/experimental-logo-collection.avif'
+import brandColorMarks from './assets/brand-details/color-logo-collection.avif'
+import campaignTokyo from './assets/campaign-details/tokyo-collage.avif'
+import campaignDjEvent from './assets/campaign-details/dj-event-poster.avif'
+import campaignImBack from './assets/campaign-details/im-back-poster.avif'
+import campaignCarrot from './assets/campaign-details/carrot-organic-poster.avif'
+import campaignLettuce from './assets/campaign-details/lettuce-organic-poster.avif'
+import campaignGreenProduce from './assets/campaign-details/green-produce-poster.avif'
+import campaignHoldVision from './assets/campaign-details/hold-vision-editorial.avif'
+import campaignFocus from './assets/campaign-details/focus-editorial.avif'
+import campaignBlur from './assets/campaign-details/blur-campaign.avif'
+import campaignMonday from './assets/campaign-details/monday-poster.avif'
+import campaignGrowBrand from './assets/campaign-details/grow-brand-poster.avif'
+import campaignMarch from './assets/campaign-details/march-social-campaign.avif'
+import campaignCreateInspire from './assets/campaign-details/create-inspire-poster.avif'
+import campaignSocialPro from './assets/campaign-details/socialpro-poster.avif'
 import SpecularButton from './components/SpecularButton'
 import BorderGlow from './components/BorderGlow'
 import Galaxy from './components/Galaxy'
@@ -251,6 +251,7 @@ function ProjectDetail({ project }) {
 function App() {
   const appRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [cyberpunkReady, setCyberpunkReady] = useState(false)
   const heroArtRef = useRef(null)
   const pixelMaskRef = useRef(null)
   const maskFrameRef = useRef(0)
@@ -258,6 +259,19 @@ function App() {
   const lastMaskCellRef = useRef('')
   const pointerRef = useRef({ x: 0, y: 0 })
   const selectedProject = projects.find((project) => project.slug === new URLSearchParams(window.location.search).get('project'))
+
+  useEffect(() => {
+    if (selectedProject) return undefined
+    const revealUpgrade = () => setCyberpunkReady(true)
+    const idleId = window.requestIdleCallback
+      ? window.requestIdleCallback(revealUpgrade, { timeout: 4500 })
+      : window.setTimeout(revealUpgrade, 3500)
+
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idleId)
+      else window.clearTimeout(idleId)
+    }
+  }, [selectedProject])
 
   useLayoutEffect(() => {
     if (selectedProject) return undefined
@@ -460,6 +474,7 @@ function App() {
   const handleHeroPointerMove = (event) => {
     const art = heroArtRef.current
     if (!art || event.pointerType === 'touch') return
+    if (!cyberpunkReady) setCyberpunkReady(true)
     const bounds = art.getBoundingClientRect()
     pointerRef.current = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
     art.classList.add('is-warm')
@@ -509,7 +524,7 @@ function App() {
         />
         <div className="hero-robot-stage" ref={heroArtRef} onPointerMove={handleHeroPointerMove} onPointerLeave={handleHeroPointerLeave}>
           <img className="hero-joy-robot" src={joyRobot} alt="喜悦状态的像素西部机器人" decoding="async" fetchPriority="high" />
-          <img className="hero-joy-robot hero-joy-robot-cyberpunk" src={joyRobotCyberpunk} alt="" aria-hidden="true" decoding="async" />
+          <img className="hero-joy-robot hero-joy-robot-cyberpunk" src={cyberpunkReady ? joyRobotCyberpunk : undefined} alt="" aria-hidden="true" decoding="async" />
         </div>
       </div>
       <div className="hero-content wrap">
