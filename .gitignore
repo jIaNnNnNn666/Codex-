@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+dist/
+*.log
+generated-contact-sheet.jpg
+src/assets/**/*.png
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
