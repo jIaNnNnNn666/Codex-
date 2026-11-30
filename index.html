@@ -1,16 +1,104 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090a0c" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-    <title>刘伟键 — Visual Designer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f7ff">
+  <meta name="description" content="刘伟键的个人设计作品集，涵盖电商视觉、品牌设计、活动平面和街头摄影。">
+  <title>刘伟键 · 视觉设计作品集</title>
+  <link rel="icon" href="/src/sky-assets/favicon.png" type="image/png">
+  <script type="module" src="/src/main.jsx"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="./#top" aria-label="刘伟键作品集首页"><span class="brand-mark" aria-hidden="true">✦</span>LIUWEIJIAN<span class="registered">®</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./#work">作品</a>
+      <a href="./#about">关于</a>
+      <a class="nav-contact" href="./#contact">联系 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <div id="home-view">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> INDEPENDENT VISUAL DESIGNER</p>
+          <h1 id="hero-title">刘伟键<span class="name-star" aria-hidden="true">✧</span></h1>
+          <p class="hero-subtitle">视觉设计作品集</p>
+          <p class="hero-description">专注电商视觉、品牌设计与 AI 创作。<br>用画面把产品和想法讲清楚。</p>
+          <div class="hero-links">
+            <a class="button button-primary" href="#work">浏览精选作品 <span aria-hidden="true">↘</span></a>
+            <a class="button button-text" href="#about">关于我 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <div class="art-grid" aria-hidden="true"></div>
+          <span class="cloud cloud-top" aria-hidden="true"></span>
+          <span class="cloud cloud-bottom" aria-hidden="true"></span>
+          <span class="orbit orbit-one" aria-hidden="true"></span>
+          <span class="orbit orbit-two" aria-hidden="true"></span>
+          <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+          <span class="sparkle sparkle-three" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-four" aria-hidden="true">✧</span>
+          <span class="plush-shadow" aria-hidden="true"></span>
+          <img class="plush" src="/src/sky-assets/sky-plush.webp" width="760" height="760" fetchpriority="high" alt="戴着浅蓝猫耳兜帽和围巾、举起一只爪子打招呼的白色毛绒手办">
+          <figcaption class="art-caption"><span aria-hidden="true">✦</span> 云朵猫 <small>原创毛绒角色</small></figcaption>
+        </figure>
+        <div class="hero-line" aria-hidden="true"></div>
+      </section>
+      <section class="section shell work" id="work" aria-labelledby="work-title">
+        <div class="section-head">
+          <div><p class="kicker">SELECTED WORK</p><h2 id="work-title">精选作品<span aria-hidden="true">✦</span></h2></div>
+          <p class="section-meta">2022 — 至今</p>
+        </div>
+        <div class="work-grid" id="work-grid"></div>
+      </section>
+      <section class="section shell about" id="about" aria-labelledby="about-title">
+        <div class="about-intro">
+          <div class="about-head">
+            <p class="kicker">ABOUT ME</p>
+            <h2 id="about-title">关于我<span aria-hidden="true">✦</span></h2>
+            <p class="about-lead">专注于视觉、品牌<br>与 AI 创作的设计师。</p>
+          </div>
+          <div class="about-bio">
+            <p>拥有 5 年设计经验，擅长电商视觉搭建、产品精修、详情页策划与品牌平面设计，用清晰的视觉策略连接审美与商业。</p>
+            <dl class="facts">
+              <div><dt>设计经验</dt><dd>5 年</dd></div>
+              <div><dt>2026 经历</dt><dd>NOYI E-Commerce</dd></div>
+              <div><dt>创作工具</dt><dd>Photoshop / Illustrator</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="skills" aria-label="设计能力">
+          <article><span aria-hidden="true">✦</span><h3>视觉构建</h3><p>从主视觉到延展物料，建立统一的视觉语言。</p></article>
+          <article><span aria-hidden="true">◈</span><h3>商业审美</h3><p>兼顾品牌表达和电商转化，用设计解决实际问题。</p></article>
+          <article><span aria-hidden="true">✧</span><h3>AI 创作</h3><p>运用 AI 工具快速探索创意方向和画面表现。</p></article>
+          <article><span aria-hidden="true">↗</span><h3>协作落地</h3><p>从需求到交付，独立推进设计并与团队协作。</p></article>
+        </div>
+      </section>
+    </div>
+    <section class="shell detail" id="detail-view" hidden aria-labelledby="detail-title"></section>
+  </main>
+  <footer class="shell site-footer" id="contact">
+    <div class="contact-panel">
+      <div><p class="kicker">CONTACT</p><h2>聊聊你的项目<span aria-hidden="true">✦</span></h2><p class="contact-city">中国 · 东莞</p></div>
+      <div class="contact-links">
+        <a class="button button-primary" href="mailto:hello@liuweijian.design">hello@liuweijian.design <span aria-hidden="true">↗</span></a>
+        <a class="phone" href="tel:+8618566808605">185 6680 8605</a>
+      </div>
+    </div>
+    <div class="footer-meta"><small>© 2026 LIU WEIJIAN</small><a href="#top">返回顶部 <span aria-hidden="true">↑</span></a></div>
+  </footer>
+  <dialog class="lightbox" id="lightbox" aria-label="作品图片预览">
+    <div class="lightbox-header"><p id="lightbox-counter" aria-live="polite"></p><button type="button" class="icon-button" data-action="close" aria-label="关闭图片预览">×</button></div>
+    <div class="lightbox-content">
+      <button type="button" class="icon-button" data-action="prev" aria-label="上一张图片">‹</button>
+      <div class="lightbox-stage" tabindex="0"><img id="lightbox-image" alt=""></div>
+      <button type="button" class="icon-button" data-action="next" aria-label="下一张图片">›</button>
+    </div>
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </dialog>
+</body>
 </html>
