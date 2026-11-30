@@ -149,6 +149,15 @@ section[id], footer[id] { scroll-margin-top: 28px; }
 .lightbox-content { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 8px; align-items: center; }
 .icon-button { width: 43px; height: 43px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #e5efff; color: #2153ac; font-size: 27px; cursor: pointer; }
 .icon-button:hover { background: #285dc5; color: white; }
+.lightbox-nav { padding: 0; }
+.lightbox-nav::before {
+  content: "";
+  width: 9px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(23% 0, 100% 50%, 23% 100%, 0 87%, 59% 50%, 0 13%);
+}
+.lightbox-nav[data-action="prev"]::before { transform: scaleX(-1); }
 .lightbox-stage { max-height: 73dvh; min-height: 100px; overflow: auto; background: #eaf2ff; border-radius: 9px; scrollbar-color: #97b6ec #e5efff; text-align: center; }
 .lightbox-stage img { margin-inline: auto; max-width: 100%; height: auto; }
 .lightbox-caption { min-height: 26px; padding: 8px 47px 0; text-align: center; color: var(--muted); font-size: 13px; }
