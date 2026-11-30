@@ -90,9 +90,60 @@ function wireLightbox(detail, gallery) {
   });
 }
 
+function wirePlushMoods() {
+  const button = document.querySelector('#plush-moods');
+  const status = document.querySelector('#plush-mood');
+  const moods = [
+    {label: '喜 · 挥手', image: button.querySelector('img')},
+    {label: '怒 · 生闷气', src: new URL('./sky-assets/plush-angry.webp', import.meta.url).href},
+    {label: '哀 · 抹泪', src: new URL('./sky-assets/plush-sad.webp', import.meta.url).href},
+    {label: '乐 · 大笑', src: new URL('./sky-assets/plush-laugh.webp', import.meta.url).href},
+  ];
+
+  for (const mood of moods.slice(1)) {
+    const image = new Image();
+    image.className = 'plush-image';
+    image.alt = '';
+    image.decoding = 'async';
+    image.fetchPriority = 'low';
+    image.src = mood.src;
+    mood.image = image;
+    button.append(image);
+  }
+
+  let requested = 0;
+  let visible = 0;
+
+  async function changeMood(direction) {
+    requested = (requested + direction + moods.length) % moods.length;
+    const next = requested;
+    const mood = moods[next];
+    try {
+      await mood.image.decode();
+    } catch {
+      return;
+    }
+    if (next !== requested || next === visible) return;
+
+    moods[visible].image.classList.remove('is-current');
+    mood.image.classList.add('is-current');
+    status.textContent = mood.label;
+    visible = next;
+  }
+
+  button.addEventListener('click', () => changeMood(1));
+  button.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    changeMood(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+}
+
 if (chosenProject) {
   renderProjectPage(chosenProject);
 } else {
+  wirePlushMoods();
   document.querySelector('#work-grid').innerHTML = projects.map(renderProjectCard).join('');
   if (location.hash === '#work' || new URLSearchParams(location.search).get('return') === 'work') {
     requestAnimationFrame(() => document.querySelector('#work').scrollIntoView({behavior: 'instant'}));

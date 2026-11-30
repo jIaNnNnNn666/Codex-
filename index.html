@@ -43,8 +43,10 @@
           <span class="sparkle sparkle-three" aria-hidden="true">✦</span>
           <span class="sparkle sparkle-four" aria-hidden="true">✧</span>
           <span class="plush-shadow" aria-hidden="true"></span>
-          <img class="plush" src="/src/sky-assets/sky-plush.webp" width="760" height="760" fetchpriority="high" alt="戴着浅蓝猫耳兜帽和围巾、举起一只爪子打招呼的白色毛绒手办">
-          <figcaption class="art-caption"><span aria-hidden="true">✦</span> 云朵猫 <small>原创毛绒角色</small></figcaption>
+          <button type="button" class="plush" id="plush-moods" aria-label="切换云朵猫的表情" aria-describedby="plush-hint">
+            <img class="plush-image is-current" src="/src/sky-assets/sky-plush.webp" width="760" height="760" fetchpriority="high" alt="">
+          </button>
+          <figcaption class="art-caption"><span aria-hidden="true">✦</span> 云朵猫 <span class="plush-mood" id="plush-mood" role="status">喜 · 挥手</span><small id="plush-hint">点猫咪切换</small></figcaption>
         </figure>
         <div class="hero-line" aria-hidden="true"></div>
       </section>
