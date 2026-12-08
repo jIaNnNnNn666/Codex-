@@ -798,7 +798,7 @@
       && !gridOn && !hoverPause && ms >= autoplayResumeAt && !focusedCard;
     if (autoplay) {
       // Card positions subtract the offset, so a decreasing offset moves them to the right.
-      target -= pitch * dt / 8.5;
+      target -= pitch * dt / 6.8;
       autoplayWasRunning = true;
     } else {
       stopAutoplay();
