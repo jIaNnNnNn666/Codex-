@@ -261,7 +261,7 @@
     };
   }));
   const $ = id => document.getElementById(id);
-  const imageURL = (name, small = false) => "./media/" + (small ? "thumbs/" : "") + name.replace(/\.avif$/, ".jpg");
+  const imageURL = (name, variant = "") => "./media/" + variant + name.replace(/\.avif$/, ".jpg");
   const surface = $("surface");
   const plate = $("gallery-canvas");
   const fallback = $("alt-scene");
@@ -339,7 +339,7 @@
     const textures = new Map();
     for (const entry of entries) {
       if (!entry.image || textures.has(entry.image)) continue;
-      textures.set(entry.image,loader.load(imageURL(entry.image, true),texture => {
+      textures.set(entry.image,loader.load(imageURL(entry.image, "thumbs/"),texture => {
         texture.minFilter = T.LinearFilter;
         texture.generateMipmaps = false;
         for (const card of cards) {
@@ -384,7 +384,7 @@
     scene = null;
     plate.hidden = true;
     fallback.hidden = false;
-    for (const card of cards) setArtwork(card.alt, entries[card.index], "", "eager", true);
+    for (const card of cards) setArtwork(card.alt, entries[card.index], {variant:"thumbs/"});
   }
 
   try {
@@ -563,14 +563,14 @@
   const detailNext = $("detail-next");
   let activeProject, activeSlide;
 
-  function setArtwork(container, slide, alt = "", loading = "eager", small = false) {
+  function setArtwork(container, slide, {alt = "", variant = "", priority = "auto"} = {}) {
     container.querySelector("img")?.remove();
     if (!slide.image) return;
     const image = new Image();
     image.alt = alt;
     image.decoding = "async";
-    image.loading = loading;
-    image.src = imageURL(slide.image, small);
+    image.fetchPriority = priority;
+    image.src = imageURL(slide.image, variant);
     container.prepend(image);
   }
 
@@ -578,7 +578,11 @@
     const slide = activeProject.slides[index];
     if (!slide) return;
     activeSlide = index;
-    setArtwork(poster, slide, slide.caption);
+    setArtwork(poster, slide, {
+      alt:slide.caption,
+      variant:compact ? "detail-mobile/" : "",
+      priority:"high",
+    });
     poster.setAttribute("aria-label", slide.image ? slide.caption : "空白作品图占位");
     caption.textContent = slide.caption;
     $("detail-counter").textContent = pad(index + 1) + " / " + pad(activeProject.slides.length);
@@ -597,7 +601,8 @@
       const art = document.createElement("span");
       art.className = "thumb-art";
       art.setAttribute("aria-hidden", "true");
-      setArtwork(art, slide, "", "lazy");
+      setArtwork(art, slide, {variant:"gallery-thumbs/",priority:index < 8 ? "auto" : "low"});
+      button.setAttribute("aria-pressed", String(index === activeSlide));
       button.append(art, document.createTextNode(slide.caption));
       button.addEventListener("click", () => {
         selectSlide(index);
@@ -622,8 +627,9 @@
     $("detail-index").textContent = activeProject.category;
     $("detail-title").textContent = activeProject.title;
     $("detail-description").textContent = activeProject.description;
-    renderThumbnails(activeProject);
+    thumbs.replaceChildren();
     selectSlide(slideIndex);
+    renderThumbnails(activeProject);
     blocks.replaceChildren(...Array.from({length:35}, () => {
       const block = document.createElement("span");
       block.style.transitionDelay = Math.round(220 + Math.random() * 460) + "ms";
