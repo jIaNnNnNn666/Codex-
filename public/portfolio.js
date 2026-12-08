@@ -441,6 +441,34 @@
     card.fade = card.gridMember ? 1 : 1 - grid;
   }
 
+  function displayFlatCard(card, tl, tr, width, height) {
+    const mid = cardPoint(card,.5,0).y;
+    const top = Math.min(tl.y,tr.y,mid);
+    const totalHeight = tl.y + height - top;
+    const radius = Math.min(clamp(width * .048,12,16),totalHeight * .24);
+    const left = tl.y - top;
+    const right = tr.y - top;
+    const middle = mid - top;
+    const control = middle * 2 - (left + right) * .5;
+    const t = radius / width;
+    const at = p => mix(mix(left,control,p),mix(control,right,p),p);
+    const start = at(t);
+    const end = at(1 - t);
+    const curve = middle * 2 - (start + end) * .5;
+    const edge = width - radius;
+    const low = totalHeight - radius;
+
+    // Round the actual sloping outline, so the clip can't square off the visible corners.
+    const corners = [
+      "M",0,left + radius,"Q",0,left,radius,start,"Q",width / 2,curve,edge,end,
+      "Q",width,right,width,right + radius,"V",low,"Q",width,totalHeight,edge,totalHeight,
+      "H",radius,"Q",0,totalHeight,0,low,"Z",
+    ].map(part => typeof part === "number" ? part.toFixed(2) : part).join(" ");
+    card.alt.style.cssText = "width:" + width + "px;height:" + totalHeight + "px;"
+      + "transform:translate(" + tl.x + "px," + top + "px);opacity:" + card.fade + ";"
+      + 'clip-path:path("' + corners + '");';
+  }
+
   function displayCard(card) {
     const visible = card.fade > .008 && (card.visible || grid > .001 && card.gridMember);
     card.key.hidden = !visible;
@@ -464,10 +492,7 @@
       u.uGR.value.set(...card.rect);
       u.uFade.value = card.fade;
     } else {
-      const lean = tr.y - tl.y;
-      card.alt.style.cssText = "width:" + width + "px;height:" + (height + Math.abs(lean)) + "px;"
-        + "transform:translate(" + tl.x + "px," + (tl.y + Math.min(0, lean)) + "px);opacity:" + card.fade + ";"
-        + "clip-path:polygon(0 " + Math.max(0,-lean) + "px,100% " + Math.max(0,lean) + "px,100% 100%,0 100%)";
+      displayFlatCard(card,tl,tr,width,height);
     }
   }
 
@@ -562,27 +587,99 @@
   const detailPrev = $("detail-prev");
   const detailNext = $("detail-next");
   let activeProject, activeSlide;
+  let visibleArtwork, pendingArtwork;
+  let pageMotion = [];
 
-  function setArtwork(container, slide, {alt = "", variant = "", priority = "auto"} = {}) {
-    container.querySelector("img")?.remove();
-    if (!slide.image) return;
+  function createArtwork(slide, {alt = "", variant = "", priority = "auto"} = {}) {
+    if (!slide.image) return null;
     const image = new Image();
     image.alt = alt;
     image.decoding = "async";
     image.fetchPriority = priority;
     image.src = imageURL(slide.image, variant);
-    container.prepend(image);
+    return image;
   }
 
-  function selectSlide(index) {
-    const slide = activeProject.slides[index];
-    if (!slide) return;
-    activeSlide = index;
-    setArtwork(poster, slide, {
+  function setArtwork(container, slide, options) {
+    container.querySelector("img")?.remove();
+    const image = createArtwork(slide,options);
+    if (image) container.prepend(image);
+  }
+
+  function clearPosterMotion() {
+    pageMotion.forEach(animation => animation.cancel());
+    pageMotion = [];
+    visibleArtwork?.classList.remove("detail-entering");
+    for (const image of poster.querySelectorAll("img")) {
+      if (image !== visibleArtwork) image.remove();
+    }
+    pendingArtwork = null;
+    poster.removeAttribute("aria-busy");
+  }
+
+  function showPoster(slide,direction) {
+    clearPosterMotion();
+    const image = createArtwork(slide, {
       alt:slide.caption,
       variant:compact ? "detail-mobile/" : "",
       priority:"high",
     });
+    if (!image || !visibleArtwork) {
+      visibleArtwork?.remove();
+      visibleArtwork = image;
+      if (image) poster.prepend(image);
+      return;
+    }
+
+    // Leave the last image on screen while the selected page is loading.
+    const old = visibleArtwork;
+    pendingArtwork = image;
+    image.className = "detail-pending";
+    image.setAttribute("aria-hidden","true");
+    poster.setAttribute("aria-busy","true");
+    poster.prepend(image);
+
+    function swap() {
+      if (pendingArtwork !== image) return;
+      pendingArtwork = null;
+      visibleArtwork = image;
+      image.classList.remove("detail-pending");
+      image.removeAttribute("aria-hidden");
+      poster.removeAttribute("aria-busy");
+      if (reduce.matches || !direction || !image.naturalWidth || typeof image.animate !== "function") {
+        old.remove();
+        return;
+      }
+
+      image.classList.add("detail-entering");
+      old.setAttribute("aria-hidden","true");
+      const timing = {duration:360, easing:"cubic-bezier(.22,1,.36,1)", fill:"both"};
+      const leaving = old.animate(
+        [{transform:"translateX(0)",opacity:1},{transform:"translateX(" + (-14 * direction) + "%)",opacity:0}],timing,
+      );
+      const entering = image.animate(
+        [{transform:"translateX(" + (17 * direction) + "%)",opacity:0},{transform:"translateX(0)",opacity:1}],timing,
+      );
+      pageMotion = [leaving,entering];
+      entering.finished.then(() => {
+        if (visibleArtwork === image) clearPosterMotion();
+      }, () => {});
+    }
+
+    if (typeof image.decode === "function") image.decode().then(swap,swap);
+    else if (image.complete) swap();
+    else {
+      image.addEventListener("load",swap,{once:true});
+      image.addEventListener("error",swap,{once:true});
+    }
+  }
+
+  function selectSlide(index) {
+    const slide = activeProject.slides[index];
+    if (!slide || index === activeSlide) return;
+    const direction = activeSlide === undefined ? 0 : Math.sign(index - activeSlide);
+    activeSlide = index;
+    showPoster(slide,direction);
     poster.setAttribute("aria-label", slide.image ? slide.caption : "空白作品图占位");
     caption.textContent = slide.caption;
     $("detail-counter").textContent = pad(index + 1) + " / " + pad(activeProject.slides.length);
@@ -623,6 +720,9 @@
     hoverPause = false;
     cursor = undefined;
     activeProject = projects[projectIndex];
+    activeSlide = undefined;
+    visibleArtwork = null;
+    clearPosterMotion();
     detailReturn = source;
     $("detail-index").textContent = activeProject.category;
     $("detail-title").textContent = activeProject.title;
@@ -655,6 +755,7 @@
   function hideDetail() {
     if (!detail.open) return;
     detailOpening = false;
+    clearPosterMotion();
     detail.classList.remove("is-open");
     clearTimeout(closeTimer);
     closeTimer = setTimeout(() => {
